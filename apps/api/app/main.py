@@ -21,12 +21,20 @@ from app.services.notification_manager import notification_manager
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    await notification_manager.connect_redis()
+    # Redis is optional in local dev — notifications degrade gracefully.
+    try:
+        await notification_manager.connect_redis()
+    except Exception as e:
+        print(f"WARNING: Redis unavailable. Notifications disabled: {e}")
 
     try:
         yield
     finally:
-        await notification_manager.close_redis()
+        # Guard the shutdown too — connect may have failed above.
+        try:
+            await notification_manager.close_redis()
+        except Exception as e:
+            print(f"WARNING: Redis cleanup skipped: {e}")
 
 
 app = FastAPI(
