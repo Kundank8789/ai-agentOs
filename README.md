@@ -242,7 +242,7 @@ No license is specified here. Add a `LICENSE` file to the repository if you inte
 
 ## Author
 
-**Kundan Kumar**
+**Kundan rajput**
 
 - GitHub: [@Kundank8789](https://github.com/Kundank8789)
 - Project Repository: [ai-agentOs](https://github.com/Kundank8789/ai-agentOs)
